@@ -751,33 +751,14 @@
         /* PROJECTS */
 .grid-3 {
     display: grid;
-    grid-template-columns: 1fr; /* Default mobile view: 1 column */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
-    
-    /* Added these to center the grid container on the page */
-    max-width: 1400px; 
-    margin: 0 auto; 
-}
-
-/* Tablet View: 2 columns */
-@media (min-width: 768px) {
-    .grid-3 {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 32px;
-    }
-}
-
-/* Desktop View: 3 columns */
-@media (min-width: 1024px) {
-    .grid-3 {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 44px;
-    }
+    align-items: stretch;
 }
 
 .card {
     background: var(--surface);
-    border: 0px solid var(--border);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 28px;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -785,7 +766,6 @@
     flex-direction: column;
     justify-content: space-between;
     backdrop-filter: blur(10px);
-    min-width: 0; /* Prevents content from breaking layout */
 }
 
 .card:hover {
@@ -795,25 +775,36 @@
     box-shadow: 0 12px 30px rgba(0,0,0,0.4);
 }
 
-.project-card { 
-    padding: 0; 
-    overflow: hidden; 
+/* Project Card */
+.project-card {
+    padding: 0;
+    overflow: hidden;
+    height: 100%;
+    min-width: 0;
 }
 
+/* Project Image - 16:9 Ratio */
 .project-img-wrapper {
     width: 100%;
-    height: 180px;
+    aspect-ratio: 16 / 9;
+    height: auto;
     overflow: hidden;
     border-bottom: 1px solid var(--border);
     background: #181d28;
     position: relative;
+    flex-shrink: 0;
 }
 
 .project-img-wrapper::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(18, 21, 28, 0.6) 0%, rgba(18, 21, 28, 0.1) 35%, transparent 60%);
+    background: linear-gradient(
+        to top,
+        rgba(18, 21, 28, 0.6) 0%,
+        rgba(18, 21, 28, 0.1) 35%,
+        transparent 60%
+    );
     pointer-events: none;
     z-index: 2;
 }
@@ -822,15 +813,18 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+    display: block;
     transition: transform 0.5s ease;
 }
 
-.project-card:hover .project-img { 
-    transform: scale(1.06); 
+.project-card:hover .project-img {
+    transform: scale(1.04);
 }
 
+/* Project Content */
 .project-content {
-    padding: 20px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -876,9 +870,29 @@
     transition: color 0.2s ease;
 }
 
-.card-link:hover { 
-    color: var(--accent); 
+.card-link:hover {
+    color: var(--accent);
 }
+
+/* Responsive Layout */
+@media (max-width: 900px) {
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .project-content {
+        padding: 20px;
+    }
+}
+
+        .card-link:hover { color: var(--accent); }
 
         /* EDUCATION */
         .pipeline-wrapper {
@@ -1263,6 +1277,7 @@
                         <div class="hero-tags">
                             <span class="hero-tag">VAPT</span>
                             <span class="hero-tag">SOC Operations</span>
+                            <span class="hero-tag">GRC</span>
                             <span class="hero-tag">Networking</span>
                             <span class="hero-tag">Linux & Systems</span>
                         </div>
@@ -1336,7 +1351,7 @@
                         </div>
 
                         <div class="about-box">
-                            Cybersecurity Researcher and BCA graduate with a strong focus on offensive security, vulnerability research, and Security Operations. Experienced in penetration testing, red teaming, and identifying real-world security vulnerabilities, alongside practical exposure to SOC monitoring, threat detection, log analysis, SIEM technologies, and incident response. Leverages AI-assisted workflows to enhance security research and offensive testing. Driven by continuous learning and the practical application of both offensive and defensive cybersecurity techniques.
+                           Cybersecurity Researcher and BCA graduate with a strong focus on offensive security, vulnerability research, and Security Operations. Experienced in penetration testing, red teaming, and identifying real-world security vulnerabilities, alongside practical exposure to SOC monitoring, threat detection, log analysis, SIEM technologies, and incident response. Familiar with GRC fundamentals, cybersecurity frameworks, and risk management. Leverages AI-assisted workflows to enhance security research and offensive testing. Driven by continuous learning and the practical application of both offensive and defensive cybersecurity techniques.
                         </div>
                     </div>
                 </div>
@@ -1357,7 +1372,7 @@
                         </div>
                         <h3 class="achievement-card-title">40+ Vulnerabilities Reported</h3>
                         <p class="achievement-desc">
-                            Independently identified and responsibly disclosed 40+ vulnerabilities (low to high severity) across <strong>bug bounty platforms and direct email disclosures</strong>, including <strong>gov websites</strong>.
+                            Independently identified and responsibly disclosed 40+ vulnerabilities (low to critical severity) across <strong>bug bounty platforms and direct email disclosures</strong>, including <strong>gov websites</strong>.
                     </div>
 
                     <div class="achievement-card">
@@ -1427,11 +1442,11 @@
                     <div class="strength-cell">
                         <div class="strength-cell-top">
                             <span class="strength-index">04/</span>
-                            <span class="strength-category">Offensive</span>
+                            <span class="strength-category">Governance &amp; Risk</span>
                         </div>
                         <div>
-                            <h3>Web Application Security</h3>
-                            <p>In-depth security analysis and mitigation strategies for modern web application vulnerabilities.</p>
+                            <h3>GRC Fundamentals</h3>
+                            <p>Knowledge of ISO 27001, NIST Cybersecurity Framework (CSF), risk assessment, risk registers, risk treatment, and compliance principles.</p>
                         </div>
                     </div>
 
@@ -1590,16 +1605,16 @@
 
                     <div class="card project-card">
                         <div class="project-img-wrapper">
-                            <img src="images/ailock.jpg" alt="AiLock-Ransomware-Threat-Intelligence" class="project-img">
+                            <img src="images/phishing.png" alt="Phishing Threat Detection" class="project-img">
                         </div>
                         <div class="project-content">
                             <div>
-                                <div class="card-meta">2026 • Threat Intelligence / Dark Web</div>
-                                <h3 class="card-title">AiLock-Ransomware-Threat-Intelligence</h3>
-                                <p class="card-desc">Passive threat intelligence investigation of an AiLock ransomware leak site, documenting public claims without accessing victim data.</p>
+                                <div class="card-meta">2026 • Threat Analysis &amp; Email Security</div>
+                                <h3 class="card-title">Phishing Threat Detection</h3>
+                                <p class="card-desc">Analysis of live email threat vectors, SPF/DKIM header verification via MXToolbox, and threat intelligence mapping to elevate email defense posture.</p>
                             </div>
                             <div class="card-links">
-                                <a href="https://github.com/adithyanjkr/AiLock-Ransomware-Threat-Intelligence" target="_blank" rel="noopener" class="card-link"><span>↗</span> View Repository</a>
+                                <a href="https://github.com/adithyanjkr/phishing-analysis-defense" target="_blank" rel="noopener" class="card-link"><span>↗</span> View Repository</a>
                             </div>
                         </div>
                     </div>
@@ -1777,6 +1792,7 @@
             "SOC Analyst",
             "Vulnerability Assessment & Pentesting",
             "Linux Engineer",
+            "GRC Analyst"
         ];
         
         let roleIndex = 0;
