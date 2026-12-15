@@ -999,80 +999,90 @@
         }
 
         /* CERTIFICATIONS (REVEAL ON HOVER) */
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
 
-        .cert-card {
-            position: relative;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-        }
+.cert-grid.portrait-grid {
+    margin-top: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
+}
 
-        .cert-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-accent);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-        }
+.cert-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
 
-        .cert-img-slot {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #181d28;
-        }
+.cert-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-accent);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
 
-        .cert-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
+.cert-img-slot {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #181d28;
+}
 
-        .cert-card:hover .cert-img {
-            transform: scale(1.04);
-        }
+.cert-grid.portrait-grid .cert-img-slot {
+    aspect-ratio: 210 / 297;
+}
 
-        .cert-hover-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(18, 21, 28, 0.95) 0%, rgba(18, 21, 28, 0.45) 30%, transparent 75%);
-            display: flex;
-            align-items: flex-end;
-            padding: 16px;
-            opacity: 0;
-            transform: translateY(8px);
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            pointer-events: none;
-            z-index: 2;
-        }
+.cert-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
 
-        .cert-card:hover .cert-hover-overlay {
-            opacity: 1;
-            transform: translateY(0);
-        }
+.cert-card:hover .cert-img {
+    transform: scale(1.04);
+}
 
-        .cert-hover-title {
-            font-family: var(--font-display);
-            font-size: 14.5px;
-            font-weight: 600;
-            color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            width: 100%;
-        }
+.cert-hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(18, 21, 28, 0.95) 0%, rgba(18, 21, 28, 0.45) 30%, transparent 75%);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.cert-card:hover .cert-hover-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cert-hover-title {
+    font-family: var(--font-display);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
 
         /* EXPERIENCE TIMELINE */
         .exp-timeline-wrapper {
@@ -1209,6 +1219,14 @@
             .about-box { font-size: 15px; line-height: 1.8; }
             .exp-dossier { padding: 20px; }
         }
+
+        @media (max-width: 640px) {
+    .cert-grid.portrait-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
     </style>
 </head>
 <body>
@@ -1673,42 +1691,63 @@
         </section>
 
         <section id="certifications">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Certifications</h2>
-                    <p class="section-subtitle">Verified credentials and global industry accreditations</p>
-                </div>
-                
-                <div class="cert-grid">
-                    <div class="cert-card">
-                        <div class="cert-img-slot">
-                            <img src="certificates/csa.jpg" alt="EC-Council CSA Certification" class="cert-img">
-                            <div class="cert-hover-overlay">
-                                <span class="cert-hover-title">Certified SOC Analyst (CSA v2)</span>
-                            </div>
-                        </div>
-                    </div>
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Certifications</h2>
+            <p class="section-subtitle">Verified credentials and global industry accreditations</p>
+        </div>
 
-                    <div class="cert-card">
-                        <div class="cert-img-slot">
-                            <img src="certificates/cicsa.jpeg" alt="RedTeam Hacker Academy CICSA Certification" class="cert-img">
-                            <div class="cert-hover-overlay">
-                                <span class="cert-hover-title">CICSA v3</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-img-slot">
-                            <img src="certificates/python.jpg" alt="Python Programming Certification" class="cert-img">
-                            <div class="cert-hover-overlay">
-                                <span class="cert-hover-title">Python Programming</span>
-                            </div>
-                        </div>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <div class="cert-img-slot">
+                    <img src="certificates/csa.jpg" alt="EC-Council CSA Certification" class="cert-img">
+                    <div class="cert-hover-overlay">
+                        <span class="cert-hover-title">Certified SOC Analyst (CSA v2)</span>
                     </div>
                 </div>
             </div>
-        </section>
+
+            <div class="cert-card">
+                <div class="cert-img-slot">
+                    <img src="certificates/cicsa.jpeg" alt="RedTeam Hacker Academy CICSA Certification" class="cert-img">
+                    <div class="cert-hover-overlay">
+                        <span class="cert-hover-title">CICSA v3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-img-slot">
+                    <img src="certificates/python.jpg" alt="Python Programming Certification" class="cert-img">
+                    <div class="cert-hover-overlay">
+                        <span class="cert-hover-title">Python Programming</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cert-grid portrait-grid">
+            <div class="cert-card">
+                <div class="cert-img-slot">
+                    <img src="certificates/sted council.jpg" alt="Sted Council Certification" class="cert-img">
+                    <div class="cert-hover-overlay">
+                        <span class="cert-hover-title">STED Council (Diploma)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-img-slot">
+                    <img src="certificates/canada.jpg" alt="Skill Development Council Canada Certification" class="cert-img">
+                    <div class="cert-hover-overlay">
+                        <span class="cert-hover-title">Skill Development Canada (Diploma)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 
         <section id="experience">
             <div class="container">
