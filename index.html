@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adithyan V - Cybersecurity Portfolio</title>
-    
+    <meta name="description" content="Adithyan V — SOC Analyst Apprentice focused on threat detection, vulnerability research, and security operations.">
+    <meta property="og:title" content="Adithyan V — Cybersecurity Portfolio">
+    <meta property="og:description" content="SOC operations, threat detection, 40+ reported vulnerabilities. TryHackMe Top 4%.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -16,26 +21,22 @@
             --surface-hover: rgba(30, 37, 52, 0.95);
             --border: rgba(255, 255, 255, 0.12);
             --border-accent: rgba(16, 185, 129, 0.45);
-            
+
             --accent: #10b981;
             --accent-cyan: #06b6d4;
             --accent-glow: rgba(16, 185, 129, 0.25);
             --accent-dim: rgba(16, 185, 129, 0.1);
-            
+
             --text-main: #f8fafc;
             --text-muted: #cbd5e1;
             --text-subtle: #94a3b8;
-            
+
             --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
             --font-display: 'Outfit', sans-serif;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         html {
             scroll-behavior: smooth;
@@ -52,6 +53,80 @@
             position: relative;
         }
 
+        /* ============================================
+           PAGE LOADER
+           ============================================ */
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-terminal {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--text-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 260px;
+        }
+
+        .loader-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: loaderFadeIn 0.3s ease forwards;
+        }
+
+        .loader-line:nth-child(1) { animation-delay: 0.1s; }
+        .loader-line:nth-child(2) { animation-delay: 0.4s; }
+        .loader-line:nth-child(3) { animation-delay: 0.7s; }
+
+        @keyframes loaderFadeIn { to { opacity: 1; } }
+
+        .loader-line .ok { color: var(--accent); }
+
+        .loader-bar {
+            width: 260px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loader-bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 40%;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: loaderSweep 1.2s ease-in-out infinite;
+        }
+
+        @keyframes loaderSweep {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(350%); }
+        }
+
+        /* ============================================
+           BACKGROUND LAYER (unchanged)
+           ============================================ */
         .cyber-bg-layer {
             position: fixed;
             inset: 0;
@@ -63,7 +138,7 @@
         .bg-grid {
             position: absolute;
             inset: 0;
-            background-image: 
+            background-image:
                 linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
             background-size: 40px 40px;
@@ -87,6 +162,9 @@
             z-index: 2;
         }
 
+        /* ============================================
+           SCROLL TO TOP
+           ============================================ */
         .scroll-top-btn {
             position: fixed;
             bottom: 30px;
@@ -122,6 +200,9 @@
             box-shadow: 0 6px 20px var(--accent-glow);
         }
 
+        /* ============================================
+           HEADER + NAV
+           ============================================ */
         header {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -159,116 +240,120 @@
             box-shadow: 0 0 12px var(--accent);
         }
 
-        /* 1. Hide inline desktop list */
-.nav-links {
-    display: none !important;
-}
+        .nav-links { display: none !important; }
 
-/* 2. Sleek Trigger Button with subtle glow */
-.mobile-menu-btn {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 38px;
-    height: 38px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    cursor: pointer;
-    padding: 0;
-    z-index: 101;
-    transition: all 0.2s ease;
-}
+        .mobile-menu-btn {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 0;
+            z-index: 101;
+            transition: all 0.2s ease;
+        }
 
-.mobile-menu-btn:hover {
-    border-color: var(--accent);
-    box-shadow: 0 0 10px var(--accent-glow);
-}
+        .mobile-menu-btn:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
 
-.mobile-menu-btn span {
-    display: block;
-    width: 18px;
-    height: 2px;
-    background: var(--text-main);
-    margin: 2.5px 0;
-    border-radius: 1px;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
-}
+        .mobile-menu-btn span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: var(--text-main);
+            margin: 2.5px 0;
+            border-radius: 1px;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+        }
 
-.mobile-menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--accent); }
-.mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
-.mobile-menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: var(--accent); }
+        .mobile-menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--accent); }
+        .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
+        .mobile-menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: var(--accent); }
 
-/* 3. Full-Width Header Drop-Tray */
-.mobile-nav {
-    position: fixed !important;
-    top: 72px !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: auto !important;
-    width: 100% !important;
-    max-height: calc(100vh - 72px);
-    overflow-y: auto;
-    background: rgba(15, 18, 25, 0.97) !important;
-    border-bottom: 0px solid var(--border-accent);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(4px);
-    box-shadow: 0 5px 50px rgba(0, 0, 0, 0.8);
-    z-index: 99;
-    padding: 22px calc((100vw - 1160px) / 2 + 24px); /* aligns directly with your container */
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-20px);
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, visibility 0.25s;
-}
+        .mobile-nav {
+            position: fixed !important;
+            top: 72px !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: auto !important;
+            width: 100% !important;
+            max-height: calc(100vh - 72px);
+            overflow-y: auto;
+            background: rgba(15, 18, 25, 0.97) !important;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(4px);
+            box-shadow: 0 5px 50px rgba(0, 0, 0, 0.8);
+            z-index: 99;
+            padding: 22px calc((100vw - 1160px) / 2 + 24px);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-20px);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, visibility 0.25s;
+        }
 
-.mobile-nav.active {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translateY(0) !important;
-}
+        .mobile-nav.active {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            transform: translateY(0) !important;
+        }
 
-.mobile-nav a {
-    color: var(--text-muted);
-    font-size: 13.5px;
-    font-family: var(--font-mono);
-    text-decoration: none;
-    padding: 12px 14px;
-    background: rgba(255, 255, 255, 0.02);
-    border:1px solid var(--border);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.2s ease;
-}
+        .mobile-nav a {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            font-family: var(--font-mono);
+            text-decoration: none;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            min-height: 44px;
+        }
 
-.mobile-nav a::before {
-    content: '//';
-    color: var(--accent);
-    font-size: 11px;
-}
+        .mobile-nav a::before {
+            content: '//';
+            color: var(--accent);
+            font-size: 11px;
+        }
 
-.mobile-nav a:hover {
-    color: var(--text-main);
-    background: rgba(16, 185, 129, 0.08);
-    border-color: var(--border-accent);
-    transform: translateY(-2px);
-}
+        .mobile-nav a:hover {
+            color: var(--text-main);
+            background: rgba(16, 185, 129, 0.08);
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+        }
 
-@media (max-width: 1200px) {
-    .mobile-nav {
-        padding: 20px 24px;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    }
-}
+        .mobile-nav a.active {
+            color: var(--accent);
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--border-accent);
+        }
 
+        @media (max-width: 1200px) {
+            .mobile-nav {
+                padding: 20px 24px;
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+        }
+
+        /* ============================================
+           SECTIONS
+           ============================================ */
         section {
             padding: 100px 0;
             border-top: 1px solid var(--border);
@@ -276,9 +361,7 @@
             z-index: 2;
         }
 
-        .section-header {
-            margin-bottom: 48px;
-        }
+        .section-header { margin-bottom: 48px; }
 
         .section-title {
             font-family: var(--font-display);
@@ -304,7 +387,9 @@
             font-family: var(--font-mono);
         }
 
-        /* HERO SECTION */
+        /* ============================================
+           HERO
+           ============================================ */
         .hero {
             padding: 170px 0 100px;
             border-top: none;
@@ -315,36 +400,6 @@
             grid-template-columns: 1.2fr 0.8fr;
             gap: 40px;
             align-items: center;
-        }
-
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            border-radius: 20px;
-            background: var(--accent-dim);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 600;
-            font-family: var(--font-mono);
-            margin-bottom: 24px;
-        }
-
-        .status-badge::before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            background: var(--accent);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent);
-            animation: dotGlow 1.5s ease-in-out infinite alternate;
-        }
-
-        @keyframes dotGlow {
-            0% { opacity: 0.3; }
-            100% { opacity: 1; box-shadow: 0 0 14px var(--accent); }
         }
 
         .hero h1 {
@@ -403,10 +458,14 @@
             font-size: 12px;
             color: var(--text-muted);
             background: var(--surface);
-            border:0px solid var(--border);
             padding: 6px 14px;
             border-radius: 6px;
             transition: all 0.2s ease;
+        }
+
+        .hero-tag:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
         }
 
         .btn-group {
@@ -415,18 +474,52 @@
             flex-wrap: wrap;
         }
 
+        /* ============================================
+           BUTTONS — enhanced hover + shine + press
+           ============================================ */
         .btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
             padding: 12px 26px;
+            min-height: 44px;
             border-radius: 8px;
             font-size: 14px;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
-            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transition:
+                transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s ease,
+                background 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease;
+            will-change: transform;
         }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                120deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.18) 50%,
+                transparent 70%
+            );
+            transform: translateX(-120%);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .btn:hover::before { transform: translateX(120%); }
+
+        .btn:active { transform: translateY(0) scale(0.97); }
 
         .btn-primary {
             background: var(--accent);
@@ -435,14 +528,14 @@
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(16, 185, 129, 0.45);
         }
 
         .btn-secondary {
             background: var(--surface);
             color: var(--text-main);
-            border: 0px solid var(--border);
+            border: 1px solid var(--border);
             backdrop-filter: blur(10px);
         }
 
@@ -450,16 +543,24 @@
             background: var(--surface-hover);
             border-color: var(--accent);
             color: var(--accent);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.2);
         }
 
+        .btn svg { transition: transform 0.25s ease; }
+        .btn:hover svg { transform: translateY(2px); }
+
+        /* ============================================
+           TERMINAL WIDGET
+           ============================================ */
         .terminal-widget {
             background: rgba(18, 22, 32, 0.95);
-            border: 0px solid var(--border-accent);
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 20px 40px rgba(0,0,0,0.5);
             backdrop-filter: blur(16px);
+            max-width: 100%;
+            min-width: 0;
         }
 
         .terminal-header {
@@ -478,30 +579,65 @@
         .dot-green { background: #10b981; }
 
         .terminal-title { font-family: var(--font-mono); font-size: 11px; color: var(--text-subtle); }
-        .terminal-body { 
-            padding: 18px 20px; 
-            font-family: var(--font-mono); 
-            font-size: 12.5px; 
-            line-height: 1.6;
+
+        .terminal-body {
+            padding: 12px 20px;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            line-height: 1;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: anywhere;
         }
+
+        .terminal-body > div {
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            opacity: 0;
+            animation: terminalLineIn 0.45s ease forwards;
+        }
+
+        .terminal-body > div:nth-child(1) { animation-delay: 0.9s; }
+        .terminal-body > div:nth-child(2) { animation-delay: 1.25s; }
+        .terminal-body > div:nth-child(3) { animation-delay: 1.75s; }
+        .terminal-body > div:nth-child(4) { animation-delay: 2.05s; }
+
+        @keyframes terminalLineIn {
+            from { opacity: 0; transform: translateX(-6px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
         .t-prompt { color: var(--text-subtle); }
         .t-cmd { color: #f3f4f6; }
         .t-output { color: var(--text-muted); margin: 4px 0 12px 14px; }
 
+        /* ============================================
+           STATS BAR
+           ============================================ */
         .stats-bar {
             margin-top: 60px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
             gap: 16px;
         }
 
         .stat-card {
             background: var(--surface);
-            border: 1px solid var(--border);
             padding: 20px;
             border-radius: 5px;
             backdrop-filter: blur(10px);
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition:
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-accent);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
         }
 
         .stat-number {
@@ -513,15 +649,14 @@
             margin-bottom: 6px;
         }
 
-        .stat-label {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
+        .stat-label { font-size: 13px; color: var(--text-muted); }
 
-        /* ABOUT */
+        /* ============================================
+           ABOUT
+           ============================================ */
         .about-layout {
             display: grid;
-            grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.15fr);
+            grid-template-columns: minmax(min(100%, 280px), 0.85fr) minmax(0, 1.15fr);
             gap: 68px;
             align-items: center;
         }
@@ -532,7 +667,6 @@
             min-height: 400px;
             overflow: hidden;
             border-radius: 8px;
-            border: 0px solid rgba(255, 255, 255, 0.08);
             background: var(--surface);
         }
 
@@ -555,21 +689,12 @@
             transition: transform 0.5s ease;
         }
 
-        .about-image:hover img {
-            transform: scale(1.025);
-        }
+        .about-image:hover img { transform: scale(1.025); }
 
-        .about-content {
-            min-width: 0;
-        }
+        .about-content { min-width: 0; }
 
-        .about-content .section-header {
-            margin-bottom: 24px;
-        }
-
-        .about-content .section-title {
-            margin-bottom: 10px;
-        }
+        .about-content .section-header { margin-bottom: 24px; }
+        .about-content .section-title { margin-bottom: 10px; }
 
         .about-box {
             font-size: 15.5px;
@@ -578,152 +703,155 @@
             max-width: 680px;
         }
 
-/* ACHIEVEMENTS */
-.achievements-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 10px;
-}
+        /* ============================================
+           ACHIEVEMENTS
+           ============================================ */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 10px;
+        }
 
-.achievement-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 0px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-    backdrop-filter: blur(10px);
-}
+        .achievement-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            transition:
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+        }
 
-.achievement-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-}
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
 
-.achievement-index {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.5px;
-}
+        .achievement-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
 
-.achievement-card-title {
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--text-main);
-    letter-spacing: -0.2px;
-    margin-bottom: 10px;
-}
+        .achievement-index {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+        }
 
-.achievement-desc {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
+        .achievement-card-title {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.2px;
+            margin-bottom: 10px;
+        }
 
-.achievement-desc strong {
-    color: var(--text-main);
-    font-weight: 600;
-}
+        .achievement-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
 
-.achievement-proof {
-    margin-top: auto;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: #181d28;
-}
+        .achievement-desc strong { color: var(--text-main); font-weight: 600; }
 
-.achievement-proof-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-    cursor: pointer;
-    filter: brightness(0.92);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.3s ease;
-}
+        .achievement-proof {
+            margin-top: auto;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: #181d28;
+        }
 
-.achievement-proof-img.photo-crop {
-    object-position: center 20%;
-}
+        .achievement-proof-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            cursor: pointer;
+            filter: brightness(0.92);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+        }
 
-.achievement-card:hover .achievement-proof-img {
-    transform: scale(1.03);
-    filter: brightness(1);
-}
+        .achievement-proof-img.photo-crop { object-position: center 20%; }
 
-.proof-lightbox {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: rgba(8, 10, 15, 0.86);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
-    z-index: 9999;
-}
+        .achievement-card:hover .achievement-proof-img {
+            transform: scale(1.03);
+            filter: brightness(1);
+        }
 
-.proof-lightbox.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
+        /* Lightbox */
+        .proof-lightbox {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(8, 10, 15, 0.86);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            z-index: 9999;
+        }
 
-.proof-lightbox-img {
-    max-width: min(92vw, 1050px);
-    max-height: 86vh;
-    width: auto;
-    height: auto;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-    transform: scale(0.96);
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
+        .proof-lightbox.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
 
-.proof-lightbox.open .proof-lightbox-img {
-    transform: scale(1);
-}
+        .proof-lightbox-img {
+            max-width: min(92vw, 1050px);
+            max-height: 86vh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+            transform: scale(0.96);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
-.proof-lightbox-close {
-    position: absolute;
-    top: 18px;
-    right: 22px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
-}
+        .proof-lightbox.open .proof-lightbox-img { transform: scale(1); }
 
+        .proof-lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+        }
 
-        /* CORE STRENGTHS MATRIX */
+        /* ============================================
+           CORE STRENGTHS MATRIX
+           ============================================ */
         .strengths-matrix {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1px;
             background: var(--border);
-            border: 0px solid var(--border);
             border-radius: 10px;
             overflow: hidden;
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
@@ -737,7 +865,13 @@
             flex-direction: column;
             justify-content: space-between;
             min-height: 230px;
-            transition: background 0.3s ease;
+            transition: background 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .strength-cell:hover {
+            background: var(--surface-hover);
+            transform: scale(1.015);
+            z-index: 2;
         }
 
         .strength-cell-top {
@@ -783,19 +917,29 @@
             line-height: 1.6;
         }
 
-        /* TOOLS & TECHNOLOGIES */
+        /* ============================================
+           TOOLS
+           ============================================ */
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
             gap: 14px;
         }
 
         .tools-card {
             background: var(--surface);
-            border: 0px solid var(--border);
             border-radius: 12px;
             padding: 28px;
             backdrop-filter: blur(10px);
+            transition:
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+        }
+
+        .tools-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
         }
 
         .tools-card-title {
@@ -835,155 +979,156 @@
             color: var(--text-muted);
             user-select: none;
             cursor: default;
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
-        /* PROJECTS */
-.grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    align-items: stretch;
-}
+        .tool-pill:hover {
+            color: var(--accent);
+            border-color: var(--border-accent);
+            background: rgba(16, 185, 129, 0.06);
+        }
 
-.card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    backdrop-filter: blur(10px);
-}
+        /* ============================================
+           PROJECTS
+           ============================================ */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            align-items: stretch;
+        }
 
-.card:hover {
-    border-color: var(--border-accent);
-    background: var(--surface-hover);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
-}
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            transition:
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+        }
 
-/* Project Card */
-.project-card {
-    padding: 0;
-    overflow: hidden;
-    height: 100%;
-    min-width: 0;
-}
+        .card:hover {
+            border-color: var(--border-accent);
+            background: var(--surface-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+        }
 
-/* Project Image - 16:9 Ratio */
-.project-img-wrapper {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border);
-    background: #181d28;
-    position: relative;
-    flex-shrink: 0;
-}
+        .project-card {
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+            min-width: 0;
+        }
 
-.project-img-wrapper::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to top,
-        rgba(18, 21, 28, 0.6) 0%,
-        rgba(18, 21, 28, 0.1) 35%,
-        transparent 60%
-    );
-    pointer-events: none;
-    z-index: 2;
-}
+        .project-img-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            background: #181d28;
+            position: relative;
+            flex-shrink: 0;
+        }
 
-.project-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    transition: transform 0.5s ease;
-}
+        .project-img-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(18, 21, 28, 0.6) 0%,
+                rgba(18, 21, 28, 0.1) 35%,
+                transparent 60%
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
 
-.project-card:hover .project-img {
-    transform: scale(1.04);
-}
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
 
-/* Project Content */
-.project-content {
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-}
+        .project-card:hover .project-img { transform: scale(1.04); }
 
-.card-meta {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--accent);
-    margin-bottom: 8px;
-}
+        .project-content {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
 
-.card-title {
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--text-main);
-    margin-bottom: 8px;
-}
+        .card-meta {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
 
-.card-desc {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-}
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
 
-.card-links {
-    display: flex;
-    gap: 16px;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-}
+        .card-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
 
-.card-link {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: color 0.2s ease;
-}
+        .card-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
 
-.card-link:hover {
-    color: var(--accent);
-}
+        .card-link {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
 
-/* Responsive Layout */
-@media (max-width: 900px) {
-    .grid-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
+        .card-link:hover {
+            color: var(--accent);
+            transform: translateX(2px);
+        }
 
-@media (max-width: 600px) {
-    .grid-3 {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
+        @media (max-width: 900px) {
+            .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
 
-    .project-content {
-        padding: 20px;
-    }
-}
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; gap: 20px; }
+            .project-content { padding: 20px; }
+        }
 
-        .card-link:hover { color: var(--accent); }
-
-        /* EDUCATION */
+        /* ============================================
+           EDUCATION
+           ============================================ */
         .pipeline-wrapper {
             position: relative;
             padding-left: 32px;
@@ -1004,14 +1149,17 @@
             margin-bottom: 24px;
             padding: 22px 26px;
             background: var(--surface);
-            border: 0px solid var(--border);
             border-radius: 12px;
             backdrop-filter: blur(10px);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
         }
 
-        .pipeline-entry:last-child {
-            margin-bottom: 0;
+        .pipeline-entry:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
         }
+
+        .pipeline-entry:last-child { margin-bottom: 0; }
 
         .pipeline-node {
             position: absolute;
@@ -1071,11 +1219,7 @@
             gap: 8px;
         }
 
-        .pipeline-telemetry {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .pipeline-telemetry { display: flex; gap: 8px; flex-wrap: wrap; }
 
         .telemetry-tag {
             font-family: var(--font-mono);
@@ -1087,93 +1231,92 @@
             border: 1px solid var(--border);
         }
 
-        /* CERTIFICATIONS (REVEAL ON HOVER) */
-.cert-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-}
+        /* ============================================
+           CERTIFICATIONS
+           ============================================ */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 20px;
+        }
 
-.cert-grid.portrait-grid {
-    margin-top: 20px;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
-}
+        .cert-grid.portrait-grid {
+            margin-top: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 320px));
+        }
 
-.cert-card {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-}
+        .cert-card {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
 
-.cert-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-accent);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-}
+        .cert-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-accent);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
 
-.cert-img-slot {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #181d28;
-}
+        .cert-img-slot {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #181d28;
+        }
 
-.cert-grid.portrait-grid .cert-img-slot {
-    aspect-ratio: 210 / 297;
-}
+        .cert-grid.portrait-grid .cert-img-slot { aspect-ratio: 210 / 297; }
 
-.cert-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-}
+        .cert-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
 
-.cert-card:hover .cert-img {
-    transform: scale(1.04);
-}
+        .cert-card:hover .cert-img { transform: scale(1.04); }
 
-.cert-hover-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(18, 21, 28, 0.95) 0%, rgba(18, 21, 28, 0.45) 30%, transparent 75%);
-    display: flex;
-    align-items: flex-end;
-    padding: 16px;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    pointer-events: none;
-    z-index: 2;
-}
+        .cert-hover-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(18, 21, 28, 0.95) 0%, rgba(18, 21, 28, 0.45) 30%, transparent 75%);
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
 
-.cert-card:hover .cert-hover-overlay {
-    opacity: 1;
-    transform: translateY(0);
-}
+        .cert-card:hover .cert-hover-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-.cert-hover-title {
-    font-family: var(--font-display);
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--text-main);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    width: 100%;
-}
+        .cert-hover-title {
+            font-family: var(--font-display);
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
 
-
-        /* EXPERIENCE TIMELINE */
+        /* ============================================
+           EXPERIENCE
+           ============================================ */
         .exp-timeline-wrapper {
             position: relative;
             padding-left: 36px;
@@ -1192,9 +1335,7 @@
             background: rgba(255, 255, 255, 0.12);
         }
 
-        .exp-entry {
-            position: relative;
-        }
+        .exp-entry { position: relative; }
 
         .exp-node {
             position: absolute;
@@ -1231,30 +1372,37 @@
             max-width: 950px;
         }
 
-        /* CONTACT */
+        /* ============================================
+           CONTACT
+           ============================================ */
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
             gap: 20px;
         }
 
         .contact-card {
             background: var(--surface);
-            border: 0px solid var(--border);
             border-radius: 10px;
             padding: 24px;
             text-decoration: none;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            transition: all 0.25s ease;
+            transition:
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
             backdrop-filter: blur(10px);
+            border: 1px solid transparent;
         }
 
         .contact-card:hover {
             border-color: var(--accent);
             background: var(--surface-hover);
-            transform: translateY(-4px);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
         }
 
         .contact-header {
@@ -1290,6 +1438,43 @@
             background: rgba(18, 21, 28, 0.98);
         }
 
+        /* ============================================
+           SCROLL REVEAL
+           ============================================ */
+        .reveal { opacity: 0; }
+
+        .reveal.visible {
+            animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes revealUp {
+            from {
+                opacity: 0;
+                translate: 0 24px;
+            }
+            to {
+                opacity: 1;
+                translate: 0 0;
+            }
+        }
+
+        /* ============================================
+           FOCUS STATES
+           ============================================ */
+        a:focus-visible,
+        button:focus-visible,
+        .mobile-nav a:focus-visible,
+        .card-link:focus-visible,
+        .mobile-menu-btn:focus-visible,
+        .btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* ============================================
+           BREAKPOINTS
+           ============================================ */
         @media (max-width: 992px) {
             .hero-grid { grid-template-columns: 1fr; }
             .about-layout { grid-template-columns: 1fr; gap: 42px; }
@@ -1306,19 +1491,60 @@
             .strengths-matrix { grid-template-columns: 1fr; }
             .about-image { min-height: 300px; }
             .about-box { font-size: 15px; line-height: 1.8; }
-            .exp-dossier { padding: 20px; }
         }
 
         @media (max-width: 640px) {
-    .cert-grid.portrait-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-}
+            .cert-grid.portrait-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+        }
 
+        @media (max-width: 380px) {
+            .hero h1 { font-size: 2rem; letter-spacing: -0.5px; }
+            .hero h2 { font-size: 1rem; min-height: 30px; }
+            .hero { padding: 110px 0 50px; }
+            section { padding: 60px 0; }
+            .container { padding: 0 16px; }
+            .terminal-body { font-size: 11px; padding: 14px 12px; }
+            .stat-number { font-size: 24px; }
+            .btn { padding: 10px 18px; font-size: 13px; }
+            .mobile-nav { padding: 16px; grid-template-columns: 1fr; }
+            .strengths-matrix { grid-template-columns: 1fr; }
+            .cert-grid.portrait-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 22px; }
+            .btn-group { gap: 10px; }
+            .btn-group .btn { width: 100%; }
+        }
+
+        /* ============================================
+           REDUCED MOTION
+           ============================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            #node-canvas { display: none; }
+            .reveal { opacity: 1 !important; }
+            .terminal-body > div { opacity: 1 !important; animation: none !important; }
+            .page-loader { display: none !important; }
+        }
     </style>
 </head>
 <body>
+
+    <!-- ============ PAGE LOADER ============ -->
+    <div class="page-loader" id="page-loader" aria-hidden="true">
+        <div class="loader-terminal">
+            <div class="loader-line"><span class="t-prompt">$</span> initializing session<span class="ok">...</span></div>
+            <div class="loader-line"><span class="t-prompt">$</span> loading profile<span class="ok"> ✓</span></div>
+            <div class="loader-line"><span class="t-prompt">$</span> mounting assets<span class="ok"> ✓</span></div>
+        </div>
+        <div class="loader-bar"></div>
+    </div>
 
     <a href="#" class="scroll-top-btn" id="scroll-top-btn" title="Scroll to top">↑</a>
 
@@ -1334,7 +1560,7 @@
                     <div class="logo-dot"></div>
                     <span>SECURITY // RESEARCH</span>
                 </a>
-                
+
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
                     <li><a href="#achievements">Achievements</a></li>
@@ -1373,17 +1599,15 @@
             <div class="container">
                 <div class="hero-grid">
                     <div>
-                        
                         <h1>Adithyan V</h1>
                         <h2>
                             <span id="typed-text"></span><span class="typing-cursor"></span>
                         </h2>
-                        <p class="hero-desc">Currently serving as a SOC Analyst Apprentice at Manappuram Comptech and Consultants Ltd, specializing in SOC Monitoring, Vulnerability Assessment, and Web Security Research with a full-lifecycle defensive and offensive security focus.</p>
-                        
+                        <p class="hero-desc">Currently serving as a SOC Analyst Apprentice at Manappuram Comptech and Consultants Ltd, specializing in SOC Monitoring, False Positive Identification, and Ticketing & Incident Management with a full-lifecycle defensive security focus.</p>
+
                         <div class="hero-tags">
                             <span class="hero-tag">VAPT</span>
                             <span class="hero-tag">SOC Operations</span>
-                            <span class="hero-tag">GRC</span>
                             <span class="hero-tag">Networking</span>
                             <span class="hero-tag">Linux & Systems</span>
                         </div>
@@ -1391,7 +1615,7 @@
                         <div class="btn-group">
                             <a href="#projects" class="btn btn-primary">Explore Work</a>
                             <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-                            <a href="Adithyan.V (CV).pdf" download="Adithyan.V (CV).pdf" class="btn btn-secondary">
+                            <a href="Adithyan.V%20(CV).pdf" download="Adithyan.V (CV).pdf" class="btn btn-secondary">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                     <polyline points="7 10 12 15 17 10"></polyline>
@@ -1431,7 +1655,7 @@
                     </div>
                     <div class="stat-card">
                         <div class="stat-number">2+</div>
-                        <div class="stat-label">Industry Certifications </div>
+                        <div class="stat-label">Industry Certifications</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-number">24/7</div>
@@ -1455,7 +1679,7 @@
                         </div>
 
                         <div class="about-box">
-                           SOC Analyst Apprentice at Manappuram Comtech and BCA graduate with a strong focus on offensive security, vulnerability research, and Security Operations. Experienced in penetration testing, red teaming, and identifying real-world security vulnerabilities, alongside practical exposure to SOC monitoring, threat detection, log analysis, SIEM technologies, and incident response. Familiar with GRC fundamentals, cybersecurity frameworks, and risk management. Leverages AI-assisted workflows to enhance security research and offensive testing. Driven by continuous learning and the practical application of both offensive and defensive cybersecurity techniques.
+                            SOC Analyst Apprentice at Manappuram Comtech and BCA graduate with a strong focus on offensive security, vulnerability research, and Security Operations. Experienced in penetration testing, red teaming, and identifying real-world security vulnerabilities, alongside practical exposure to SOC monitoring, threat detection, log analysis, SIEM technologies, and incident response. Familiar with GRC fundamentals, cybersecurity frameworks, and risk management. Leverages AI-assisted workflows to enhance security research and offensive testing. Driven by continuous learning and the practical application of both offensive and defensive cybersecurity techniques.
                         </div>
                     </div>
                 </div>
@@ -1463,61 +1687,59 @@
         </section>
 
         <section id="achievements">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Key Achievements</h2>
-            <p class="section-subtitle">Recognitions, disclosures, and milestones</p>
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Key Achievements</h2>
+                    <p class="section-subtitle">Recognitions, disclosures, and milestones</p>
+                </div>
+
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-top">
+                            <span class="achievement-index">01/</span>
+                        </div>
+                        <h3 class="achievement-card-title">40+ Vulnerabilities Reported</h3>
+                        <p class="achievement-desc">
+                            Independently identified and responsibly disclosed 40+ vulnerabilities (low to critical severity) across <strong>bug bounty platforms and direct email disclosures</strong>, including <strong>gov websites</strong>.
+                        </p>
+                        <div class="achievement-proof">
+                            <img src="achievements/bug.png" alt="Vulnerability disclosure acknowledgment" class="achievement-proof-img" role="button" tabindex="0">
+                        </div>
+                    </div>
+
+                    <div class="achievement-card">
+                        <div class="achievement-top">
+                            <span class="achievement-index">02/</span>
+                        </div>
+                        <h3 class="achievement-card-title">CTF Competition Winners</h3>
+                        <p class="achievement-desc">
+                            Secured <strong>1st Prize</strong> in a CTF Competition at Red Team Hacker Academy as part of a three-member squad, <strong>Team 0day</strong>.
+                        </p>
+                        <div class="achievement-proof">
+                            <img src="achievements/ctf.jpg" alt="CTF 1st Prize Team 0day" class="achievement-proof-img photo-crop" role="button" tabindex="0">
+                        </div>
+                    </div>
+
+                    <div class="achievement-card">
+                        <div class="achievement-top">
+                            <span class="achievement-index">03/</span>
+                        </div>
+                        <h3 class="achievement-card-title">Top 4% Global Ranking</h3>
+                        <p class="achievement-desc">
+                            Ranked within the <strong>Top 4% on TryHackMe</strong>, demonstrating practical skills in penetration testing, SOC operations, and defensive security.
+                        </p>
+                        <div class="achievement-proof">
+                            <img src="achievements/top4.png" alt="TryHackMe Top 4% Global Ranking" class="achievement-proof-img" role="button" tabindex="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="proof-lightbox" id="proofLightbox" aria-hidden="true">
+            <button type="button" class="proof-lightbox-close" id="proofLightboxClose" aria-label="Close">&times;</button>
+            <img src="" alt="" class="proof-lightbox-img" id="proofLightboxImg">
         </div>
-
-        <div class="achievements-grid">
-            <div class="achievement-card">
-                <div class="achievement-top">
-                    <span class="achievement-index">01/</span>
-                </div>
-                <h3 class="achievement-card-title">40+ Vulnerabilities Reported</h3>
-                <p class="achievement-desc">
-                    Independently identified and responsibly disclosed 40+ vulnerabilities (low to critical severity) across <strong>bug bounty platforms and direct email disclosures</strong>, including <strong>gov websites</strong>.
-                </p>
-                <div class="achievement-proof">
-                    <img src="achievements/bug.png" alt="Vulnerability disclosure acknowledgment" class="achievement-proof-img" role="button" tabindex="0">
-                </div>
-            </div>
-
-            <div class="achievement-card">
-                <div class="achievement-top">
-                    <span class="achievement-index">02/</span>
-                </div>
-                <h3 class="achievement-card-title">CTF Competition Winners</h3>
-                <p class="achievement-desc">
-                    Secured <strong>1st Prize</strong> in a CTF Competition at Red Team Hacker Academy as part of a three-member squad, <strong>Team 0day</strong>.
-                </p>
-                <div class="achievement-proof">
-                    <img src="achievements/ctf.jpg" alt="CTF 1st Prize Team 0day" class="achievement-proof-img photo-crop" role="button" tabindex="0">
-                </div>
-            </div>
-
-            <div class="achievement-card">
-                <div class="achievement-top">
-                    <span class="achievement-index">03/</span>
-                </div>
-                <h3 class="achievement-card-title">Top 4% Global Ranking</h3>
-                <p class="achievement-desc">
-                    Ranked within the <strong>Top 4% on TryHackMe</strong>, demonstrating practical skills in penetration testing, SOC operations, and defensive security.
-                </p>
-                <div class="achievement-proof">
-                    <img src="achievements/top4.png" alt="TryHackMe Top 4% Global Ranking" class="achievement-proof-img" role="button" tabindex="0">
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<div class="proof-lightbox" id="proofLightbox" aria-hidden="true">
-    <button type="button" class="proof-lightbox-close" id="proofLightboxClose" aria-label="Close">&times;</button>
-    <img src="" alt="" class="proof-lightbox-img" id="proofLightboxImg">
-</div>
-
-
 
         <section id="skills">
             <div class="container">
@@ -1530,22 +1752,22 @@
                     <div class="strength-cell">
                         <div class="strength-cell-top">
                             <span class="strength-index">01/</span>
-                            <span class="strength-category">Offensive</span>
+                            <span class="strength-category">Defensive</span>
                         </div>
                         <div>
-                            <h3>Vulnerability Assessment &amp; Pentesting</h3>
-                            <p>Identifying, validating, and reporting security vulnerabilities through comprehensive security assessments.</p>
+                            <h3>SIEM &amp; Security Operations</h3>
+                            <p>Monitoring security alerts, managing incident tickets, documenting findings, and escalating threats to ensure effective incident handling.</p>
                         </div>
                     </div>
 
                     <div class="strength-cell">
                         <div class="strength-cell-top">
                             <span class="strength-index">02/</span>
-                            <span class="strength-category">Defensive</span>
+                            <span class="strength-category">Offensive</span>
                         </div>
                         <div>
-                            <h3>SIEM &amp; Incident Monitoring</h3>
-                            <p>Monitoring security events, analyzing threats, and responding to incidents to protect organizational systems.</p>
+                            <h3>Vulnerability Assessment &amp; Pentesting</h3>
+                            <p>Identifying, validating, and reporting security vulnerabilities through comprehensive security assessments.</p>
                         </div>
                     </div>
 
@@ -1640,7 +1862,7 @@
                             <span class="tool-pill">Bettercap</span>
                             <span class="tool-pill">DNS</span>
                             <span class="tool-pill">Firewall</span>
-                            <span class="tool-pill">TCP/IP</span> 
+                            <span class="tool-pill">TCP/IP</span>
                         </div>
                     </div>
 
@@ -1655,7 +1877,7 @@
                             <span class="tool-pill">Dark Web OSINT</span>
                         </div>
                     </div>
-                    
+
                     <div class="tools-card">
                         <h3 class="tools-card-title">Malware Analysis</h3>
                         <div class="tool-pill-container">
@@ -1670,7 +1892,7 @@
                     </div>
 
                     <div class="tools-card">
-                        <h3 class="tools-card-title">Linux & Infrastructure</h3>
+                        <h3 class="tools-card-title">Linux &amp; Infrastructure</h3>
                         <div class="tool-pill-container">
                             <span class="tool-pill">kali Linux</span>
                             <span class="tool-pill">OpenSSH</span>
@@ -1749,7 +1971,7 @@
                     <h2 class="section-title">Education</h2>
                     <p class="section-subtitle">Continuous path of institutional security foundations and degrees</p>
                 </div>
-                
+
                 <div class="pipeline-wrapper">
                     <div class="pipeline-entry">
                         <div class="pipeline-node"></div>
@@ -1794,63 +2016,62 @@
         </section>
 
         <section id="certifications">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Certifications</h2>
-            <p class="section-subtitle">Verified credentials and global industry accreditations</p>
-        </div>
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Certifications</h2>
+                    <p class="section-subtitle">Verified credentials and global industry accreditations</p>
+                </div>
 
-        <div class="cert-grid">
-            <div class="cert-card">
-                <div class="cert-img-slot">
-                    <img src="certificates/csa.jpg" alt="EC-Council CSA Certification" class="cert-img">
-                    <div class="cert-hover-overlay">
-                        <span class="cert-hover-title">Certified SOC Analyst (CSA v2)</span>
+                <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-img-slot">
+                            <img src="certificates/csa.jpg" alt="EC-Council CSA Certification" class="cert-img">
+                            <div class="cert-hover-overlay">
+                                <span class="cert-hover-title">Certified SOC Analyst (CSA v2)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-img-slot">
+                            <img src="certificates/cicsa.jpeg" alt="RedTeam Hacker Academy CICSA Certification" class="cert-img">
+                            <div class="cert-hover-overlay">
+                                <span class="cert-hover-title">CICSA v3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-img-slot">
+                            <img src="certificates/python.jpg" alt="Python Programming Certification" class="cert-img">
+                            <div class="cert-hover-overlay">
+                                <span class="cert-hover-title">Python Programming</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cert-grid portrait-grid">
+                    <div class="cert-card">
+                        <div class="cert-img-slot">
+                            <img src="certificates/sted council.jpg" alt="Sted Council Certification" class="cert-img">
+                            <div class="cert-hover-overlay">
+                                <span class="cert-hover-title">STED Council (Diploma)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card">
+                        <div class="cert-img-slot">
+                            <img src="certificates/canada.jpg" alt="Skill Development Council Canada Certification" class="cert-img">
+                            <div class="cert-hover-overlay">
+                                <span class="cert-hover-title">Skill Development Canada (Diploma)</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <div class="cert-card">
-                <div class="cert-img-slot">
-                    <img src="certificates/cicsa.jpeg" alt="RedTeam Hacker Academy CICSA Certification" class="cert-img">
-                    <div class="cert-hover-overlay">
-                        <span class="cert-hover-title">CICSA v3</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <div class="cert-img-slot">
-                    <img src="certificates/python.jpg" alt="Python Programming Certification" class="cert-img">
-                    <div class="cert-hover-overlay">
-                        <span class="cert-hover-title">Python Programming</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="cert-grid portrait-grid">
-            <div class="cert-card">
-                <div class="cert-img-slot">
-                    <img src="certificates/sted council.jpg" alt="Sted Council Certification" class="cert-img">
-                    <div class="cert-hover-overlay">
-                        <span class="cert-hover-title">STED Council (Diploma)</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <div class="cert-img-slot">
-                    <img src="certificates/canada.jpg" alt="Skill Development Council Canada Certification" class="cert-img">
-                    <div class="cert-hover-overlay">
-                        <span class="cert-hover-title">Skill Development Canada (Diploma)</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
+        </section>
 
         <section id="experience">
             <div class="container">
@@ -1858,7 +2079,7 @@
                     <h2 class="section-title">Experience</h2>
                     <p class="section-subtitle">Practical industry engagements and roles</p>
                 </div>
-                
+
                 <div class="exp-timeline-wrapper">
                     <div class="exp-entry">
                         <div class="exp-node"></div>
@@ -1919,10 +2140,22 @@
     </footer>
 
     <script>
-        const roles = [
-            "SOC Analyst Apprentice"
-        ];
-        
+        /* ============ PAGE LOADER ============ */
+        (function () {
+            const loader = document.getElementById('page-loader');
+            let hidden = false;
+            function hideLoader() {
+                if (hidden || !loader) return;
+                hidden = true;
+                loader.classList.add('hidden');
+                setTimeout(() => { loader.style.display = 'none'; }, 600);
+            }
+            window.addEventListener('load', () => setTimeout(hideLoader, 600));
+            setTimeout(hideLoader, 3000); // fallback
+        })();
+
+        /* ============ TYPING EFFECT ============ */
+        const roles = ["SOC Analyst Apprentice"];
         let roleIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
@@ -1934,7 +2167,7 @@
         function typeLoop() {
             if (!typedElement) return;
             const currentRole = roles[roleIndex];
-            
+
             if (isDeleting) {
                 typedElement.textContent = currentRole.substring(0, charIndex - 1);
                 charIndex--;
@@ -1955,35 +2188,47 @@
         }
         typeLoop();
 
+        /* ============ MOBILE NAV ============ */
         const mobileToggle = document.getElementById('mobile-toggle');
         const mobileNav = document.getElementById('mobile-nav');
         const mobileLinks = document.querySelectorAll('.mobile-link');
 
+        function setNavOpen(open) {
+            if (!mobileToggle || !mobileNav) return;
+            mobileToggle.classList.toggle('active', open);
+            mobileNav.classList.toggle('active', open);
+            mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
         if (mobileToggle && mobileNav) {
             mobileToggle.addEventListener('click', () => {
-                const isActive = mobileToggle.classList.toggle('active');
-                mobileNav.classList.toggle('active');
-                mobileToggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+                setNavOpen(!mobileNav.classList.contains('active'));
             });
         }
 
         mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileToggle?.classList.remove('active');
-                mobileNav?.classList.remove('active');
-                mobileToggle?.setAttribute('aria-expanded', 'false');
-            });
+            link.addEventListener('click', () => setNavOpen(false));
         });
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileNav && mobileNav.classList.contains('active')) {
+                setNavOpen(false);
+                mobileToggle?.focus();
+            }
+        });
+
+        /* ============ SCROLL TO TOP ============ */
         const scrollTopBtn = document.getElementById('scroll-top-btn');
         if (scrollTopBtn) {
             window.addEventListener('scroll', () => {
                 scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
-            });
+            }, { passive: true });
         }
 
+        /* ============ CANVAS NODES ============ */
         const canvas = document.getElementById('node-canvas');
-        if (canvas) {
+        if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             const ctx = canvas.getContext('2d');
             let width, height;
             let nodes = [];
@@ -2022,10 +2267,9 @@
                     ctx.fill();
 
                     for (let j = i + 1; j < nodes.length; j++) {
-                        const dx = nodes[j].x - node.x; 
+                        const dx = nodes[j].x - node.x;
                         const dy = nodes[j].y - node.y;
                         const dist = Math.sqrt(dx * dx + dy * dy);
-
                         if (dist < 130) {
                             ctx.beginPath();
                             ctx.moveTo(node.x, node.y);
@@ -2040,44 +2284,93 @@
             animateNodes();
         }
 
-    const proofLightbox = document.getElementById("proofLightbox");
-    const proofLightboxImg = document.getElementById("proofLightboxImg");
-    const proofLightboxClose = document.getElementById("proofLightboxClose");
+        /* ============ LIGHTBOX ============ */
+        const proofLightbox = document.getElementById("proofLightbox");
+        const proofLightboxImg = document.getElementById("proofLightboxImg");
+        const proofLightboxClose = document.getElementById("proofLightboxClose");
 
-    function openProofLightbox(img) {
-        proofLightboxImg.src = img.currentSrc || img.src;
-        proofLightboxImg.alt = img.alt;
-        proofLightbox.classList.add("open");
-        proofLightbox.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-    }
+        function openProofLightbox(img) {
+            proofLightboxImg.src = img.currentSrc || img.src;
+            proofLightboxImg.alt = img.alt;
+            proofLightbox.classList.add("open");
+            proofLightbox.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
 
-    function closeProofLightbox() {
-        proofLightbox.classList.remove("open");
-        proofLightbox.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-    }
+        function closeProofLightbox() {
+            proofLightbox.classList.remove("open");
+            proofLightbox.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
 
-    document.querySelectorAll(".achievement-proof-img, .cert-img").forEach((img) => {
-        img.addEventListener("click", () => openProofLightbox(img));
-        img.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                openProofLightbox(img);
+        document.querySelectorAll(".achievement-proof-img, .cert-img").forEach((img) => {
+            img.addEventListener("click", () => openProofLightbox(img));
+            img.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openProofLightbox(img);
+                }
+            });
+        });
+
+        proofLightboxClose.addEventListener("click", closeProofLightbox);
+        proofLightbox.addEventListener("click", (e) => {
+            if (e.target === proofLightbox) closeProofLightbox();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && proofLightbox.classList.contains("open")) {
+                closeProofLightbox();
             }
         });
-    });
 
-    proofLightboxClose.addEventListener("click", closeProofLightbox);
-    proofLightbox.addEventListener("click", (e) => {
-        if (e.target === proofLightbox) closeProofLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && proofLightbox.classList.contains("open")) {
-            closeProofLightbox();
+        /* ============ SCROLL REVEAL ============ */
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const revealSelector = [
+                '.section-header',
+                '.achievement-card',
+                '.strength-cell',
+                '.tools-card',
+                '.project-card',
+                '.pipeline-entry',
+                '.cert-card',
+                '.exp-entry',
+                '.contact-card',
+                '.stat-card'
+            ].join(', ');
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll(revealSelector).forEach((el) => {
+                el.classList.add('reveal');
+                revealObserver.observe(el);
+            });
         }
-    });
 
+        /* ============ ACTIVE NAV HIGHLIGHT ============ */
+        if ('IntersectionObserver' in window) {
+            const sections = document.querySelectorAll('main section[id]');
+            const navAnchors = document.querySelectorAll('.mobile-nav a[href^="#"], .nav-links a[href^="#"]');
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        navAnchors.forEach((link) => {
+                            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                        });
+                    }
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+
+            sections.forEach((s) => sectionObserver.observe(s));
+        }
     </script>
 </body>
 </html>
